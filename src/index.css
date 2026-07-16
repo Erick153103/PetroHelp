@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ph-red: #fb2e2f;
+  --color-ph-red-dark: #d62322;
+  --color-ph-red-tint: #fdeceb;
+
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #4b4b4f;
+  --color-muted: #8a8a90;
+
+  --color-surface: #ffffff;
+  --color-surface-alt: #f7f7f8;
+  --color-surface-sidebar: #1a1a1a;
+  --color-border: #e7e7ea;
+
+  --color-warn: #e08a1e;
+  --color-warn-tint: #fdf1e2;
+  --color-success: #1f9d63;
+  --color-success-tint: #e6f6ee;
+
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-surface-alt);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Barra de "medidor" de prioridad: el elemento distintivo de PetroHelp,
+   evoca la aguja de un indicador de combustible/presión. */
+.priority-gauge {
+  position: relative;
+  width: 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+::selection {
+  background-color: var(--color-ph-red);
+  color: #ffffff;
+}
+
+/* Scrollbar discreto */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 4px;
+}
