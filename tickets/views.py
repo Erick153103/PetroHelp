@@ -106,3 +106,19 @@ class NotificacionViewSet(viewsets.ReadOnlyModelViewSet):
         if user.rol == "admin_global":
             return Notificacion.objects.select_related("usuario", "ticket").all()
         return Notificacion.objects.select_related("usuario", "ticket").filter(usuario=user)
+
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+
+
+class MeView(APIView):
+    """
+    Devuelve los datos del usuario autenticado (a partir de su token).
+    Lo usa el frontend justo despues del login para saber el rol.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        serializer = UsuarioSerializer(request.user)
+        return Response(serializer.data)
